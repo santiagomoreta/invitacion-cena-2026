@@ -8,6 +8,10 @@ NC='\033[0m' # No Color
 echo -e "${BLUE}🎄 Instalando Cena de Navidad 2026${NC}"
 echo ""
 
+# Limpiar configuración de npm que pueda causar conflictos
+echo -e "${BLUE}🔧 Limpiando configuración de npm...${NC}"
+npm config set registry https://registry.npmjs.org/
+
 # Instalar dependencias
 echo -e "${BLUE}📦 Instalando dependencias...${NC}"
 npm install
