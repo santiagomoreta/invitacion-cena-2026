@@ -157,6 +157,8 @@ npm install -g vercel
 vercel
 ```
 
+**🎉 Sitio en Producción**: https://invitacion-cena-2026.vercel.app
+
 ## 📋 Evento
 
 - **Nombre**: LONGOS PUERCOS
