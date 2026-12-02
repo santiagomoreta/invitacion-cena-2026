@@ -1,36 +1,182 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Longos Puercos 2026 - Landing Page
 
-## Getting Started
+Una invitación digital elegante y premium para la cena anual de Longos Puercos 2026.
 
-First, run the development server:
+## 🎯 Características
+
+- ✨ **Diseño Premium**: Flyer profesional con elementos interactivos superpuestos
+- 📱 **Mobile-First**: Totalmente responsive en todos los dispositivos
+- 🗺️ **Google Maps Integration**: Botón para ver ubicación directamente
+- 📝 **RSVP Modal**: Confirmación de asistencia con formulario elegante
+- 🌐 **Supabase Backend**: Almacenamiento de confirmaciones en base de datos
+- 🎨 **Paleta Elegante**: Oro, blanco roto, y fondos oscuros
+
+## 🚀 Inicio Rápido
+
+### Requisitos
+- Node.js 18+ 
+- npm o yarn
+
+### Instalación
+
+```bash
+# Clonar el repositorio
+git clone <repository-url>
+cd invitacion-cena-2026
+
+# Instalar dependencias
+npm install
+
+# Crear .env.local con credenciales de Supabase
+cp .env.example .env.local
+```
+
+### Configuración de Supabase
+
+1. Ir a [Supabase Console](https://app.supabase.com)
+2. Crear un nuevo proyecto o usar uno existente
+3. Copiar las credenciales:
+   - `NEXT_PUBLIC_SUPABASE_URL`: URL del proyecto
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Clave anónima
+
+4. Actualizar `.env.local`:
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+5. Crear tabla en Supabase:
+```sql
+CREATE TABLE rsvps (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  companions INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### Ejecutar en Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La aplicación estará disponible en `http://localhost:3000` (o 3001 si 3000 está en uso)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📐 Estructura del Proyecto
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+invitacion-cena-2026/
+├── app/
+│   ├── components.InteractiveFlyerImage.tsx  # Componente principal del flyer
+│   ├── components.ConfirmationModal.tsx      # Modal de confirmación RSVP
+│   ├── lib.supabase.ts                       # Cliente y funciones de Supabase
+│   ├── lib.constants.ts                      # Constantes y datos del evento
+│   ├── lib.theme-provider.tsx                # Proveedor de tema
+│   ├── layout.tsx                            # Layout global
+│   └── page.tsx                              # Página principal
+├── public/
+│   └── flyer.png                             # Imagen del flyer
+├── tailwind.config.ts                        # Configuración de Tailwind
+└── package.json
+```
 
-## Learn More
+## 🎨 Diseño
 
-To learn more about Next.js, take a look at the following resources:
+### Paleta de Colores
+- **Fondo Oscuro**: `#0F1115`
+- **Dorado**: `#C8A96B`
+- **Blanco Roto**: `#F5F2EA`
+- **Granate Oscuro**: `#6B1E1E`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Tipografía
+- **Títulos**: Playfair Display (elegante y sofisticada)
+- **Cuerpo**: Inter (clara y moderna)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔧 Componentes Principales
 
-## Deploy on Vercel
+### InteractiveFlyerImage
+Componente que renderiza el flyer como imagen de fondo con dos botones interactivos superpuestos:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Botón "Confirmar Asistencia"** (73% desde arriba, 50% desde la izquierda)
+   - Abre modal para seleccionar acompañantes
+   - Formulario para guardar datos personales
+   - Almacena confirmación en Supabase
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. **Botón "Ubicación"** (56% desde arriba, derecha 8%)
+   - Abre Google Maps con coordenadas del evento
+   - Permite navegar a la dirección
+
+### ConfirmationModal
+Modal elegante para:
+- Seleccionar número de acompañantes (0, 1, o 2)
+- Ingresar nombre, email y teléfono
+- Enviar datos a Supabase
+
+## 📱 Responsive Design
+
+Los botones interactivos se posicionan usando:
+- `position: absolute` para precisión
+- Porcentajes (top, left, right, width, height) para escalabilidad
+- `aspect-ratio` en el contenedor para mantener proporción
+
+Esto garantiza que los botones se mantengan en las mismas posiciones relativas en cualquier tamaño de pantalla.
+
+## 🐛 Debug Mode
+
+En desarrollo, los botones tienen bordes visuales:
+- Azul: Botón de confirmación de asistencia
+- Verde: Botón de ubicación
+
+Desaparece en producción (`process.env.NODE_ENV === 'production'`)
+
+## 📦 Build para Producción
+
+```bash
+npm run build
+npm run start
+```
+
+## 🌍 Desplegar
+
+La aplicación está lista para desplegar en:
+- Vercel (recomendado para Next.js)
+- Netlify
+- AWS Amplify
+- Cualquier host que soporte Node.js
+
+### Despliegue en Vercel
+
+```bash
+# Instalar Vercel CLI
+npm install -g vercel
+
+# Desplegar
+vercel
+```
+
+## 📋 Evento
+
+- **Nombre**: LONGOS PUERCOS
+- **Fecha**: Sábado 19 de diciembre de 2026
+- **Hora**: 20:00
+- **Lugar**: Romos Bar
+- **Dirección**: Calle del Gral. Ricardos, 205, Carabanchel, 28025 Madrid
+
+## 🤝 Características del Evento
+
+- Cena de bienvenida
+- Brindis y toasts
+- Entretenimiento y sorpresas
+- Música y conversación
+- Sobremesa
+
+## 📞 Contacto
+
+Para consultas sobre el evento, contacta con los organizadores de Longos Puercos.
+
+---
+
+Creado con ❤️ para Longos Puercos 2026
