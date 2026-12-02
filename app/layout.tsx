@@ -15,50 +15,39 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  // Determine the base URL based on the request origin
-  let baseUrl = "https://longospuercos.com";
-  
-  // If in production on a custom domain, use that domain
-  // Otherwise use .com as default
-  if (process.env.VERCEL_URL && !process.env.VERCEL_URL.includes("vercel.app")) {
-    baseUrl = `https://${process.env.VERCEL_URL}`;
-  }
-  
-  // Always use the primary domain for image URLs to avoid Vercel preview URLs
-  const imageBaseUrl = "https://longospuercos.com";
-  const flyer = `${imageBaseUrl}/flyer.png`;
+const SITE_URL = "https://longospuercos.com";
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+const OG_DESCRIPTION = "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00";
 
-  return {
-    title: "Longos Puercos 2026 | Cena Anual",
-    description: "Una noche para brindar, reencontrarnos y crear nuevos recuerdos",
-    keywords: ["cena", "2026", "invitación", "evento", "madrid"],
-    viewport: "width=device-width, initial-scale=1, maximum-scale=1",
-    openGraph: {
-      title: "Longos Puercos 2026",
-      description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
-      type: "website",
-      url: baseUrl,
-      locale: "es_ES",
-      siteName: "Longos Puercos 2026",
-      images: [
-        {
-          url: flyer,
-          width: 720,
-          height: 1080,
-          alt: "Longos Puercos 2026 - Flyer del evento",
-          type: "image/png",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Longos Puercos 2026",
-      description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
-      images: [flyer],
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Longos Puercos 2026 | Cena Anual",
+  description: "Una noche para brindar, reencontrarnos y crear nuevos recuerdos",
+  keywords: ["cena", "2026", "invitación", "evento", "madrid"],
+  openGraph: {
+    title: "Longos Puercos 2026",
+    description: OG_DESCRIPTION,
+    type: "website",
+    url: SITE_URL,
+    locale: "es_ES",
+    siteName: "Longos Puercos 2026",
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 600,
+        height: 900,
+        alt: "Longos Puercos 2026 - Flyer del evento",
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Longos Puercos 2026",
+    description: OG_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
