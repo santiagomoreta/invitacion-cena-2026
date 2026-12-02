@@ -1,46 +1,31 @@
 export const EVENTS_DATA = {
   eventDate: '2026-12-19T20:00:00',
-  eventName: 'LONGOS PUERCOS 2026',
-  eventTagline: 'El evento más esperado del año',
-  eventDescription: 'Festival anual de la tribu ecuatoriana en España',
-  location: 'Madrid, España',
+  eventName: 'LONGOS PUERCOS',
+  eventSubtitle: 'CENA ANUAL 2026',
+  eventDescription: 'Una noche para brindar, reencontrarnos y crear nuevos recuerdos.',
+  location: 'Madrid',
   venue: 'Romos Bar',
-  address: 'Calle del Gral. Ricardos, 205, Carabanchel, 28025 Madrid',
+  address: 'Calle del Gral. Ricardos, 205',
+  addressLine2: 'Carabanchel, Madrid',
   coordinates: { lat: 40.4059, lng: -3.7347 },
-  dressCode: 'Casual VIP (Jeans premium, sneakers limpios)',
+  date: '19 de diciembre',
+  time: '20:00',
   startTime: '20:00',
-  endTime: '04:00',
+  endTime: '02:00',
   maxGuests: 50,
   currentAttendees: 9,
   activities: [
-    'Rifas épicas',
-    'Subastas sorpresa',
-    'Torneo de 40',
-    'Comida deliciosa',
-    'Bebida sin límite',
-    'Reencuentro de amigos',
+    { name: 'Cena de bienvenida', description: 'Comida de calidad en ambiente exclusivo' },
+    { name: 'Brindis y toasts', description: 'Momento de celebración entre amigos' },
+    { name: 'Entretenimiento', description: 'Juegos y sorpresas' },
+    { name: 'Música y conversación', description: 'Ambiente selecto y conversación' },
+    { name: 'Sobremesa', description: 'Tiempo para disfrutar de la compañía' },
   ],
-  vibe: 'Festival VIP • Amigos ecuatorianos • Una noche de locura',
 };
 
 export const COLORS = {
-  primary: '#ff006e',      // Rosa vibrante
-  secondary: '#ffd60a',    // Oro vibrante
-  dark: '#0a0e27',         // Azul oscuro profundo
-  darkLight: '#1a1f3a',    // Azul oscuro claro
-  accent: '#00f5ff',       // Cyan neón
-  success: '#00ff41',      // Verde neón
-  purple: '#b537f2',       // Púrpura vibrante
-};
-
-export const ANIMATIONS = {
-  duration: {
-    fast: 0.3,
-    normal: 0.5,
-    slow: 0.8,
-  },
-  delay: {
-    stagger: 0.1,
-    item: 0.05,
-  },
+  dark: '#0F1115',
+  gold: '#C8A96B',
+  cream: '#F5F2EA',
+  burgundy: '#6B1E1E',
 };

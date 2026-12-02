@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./lib.theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const playfair = Playfair_Display({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Cena de Navidad 2026 | Una noche para reencontrarnos",
-  description: "Invitación exclusiva a la cena de Navidad 2026 con nuestros amigos más cercanos",
-  keywords: ["navidad", "cena", "2026", "invitación", "evento"],
+  title: "Longos Puercos 2026 | Cena Anual",
+  description: "Una noche para brindar, reencontrarnos y crear nuevos recuerdos",
+  keywords: ["cena", "2026", "invitación", "evento", "madrid"],
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   openGraph: {
-    title: "Cena de Navidad 2026",
-    description: "Una noche para reencontrarnos",
+    title: "Longos Puercos 2026",
+    description: "Cena Anual - Una noche especial",
     type: "website",
   },
 };
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-950 text-white">
         <ThemeProvider>

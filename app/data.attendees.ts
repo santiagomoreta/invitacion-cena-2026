@@ -7,9 +7,11 @@ export interface Attendee {
   avatar?: string;
   timestamp?: string;
   role?: string;
+  country?: string;
+  avatarColor?: string;
 }
 
-export const mockAttendees: Attendee[] = [
+export const ATTENDEES: Attendee[] = [
   {
     id: '1',
     name: 'Diego López',
@@ -17,6 +19,8 @@ export const mockAttendees: Attendee[] = [
     companions: 0,
     avatar: 'DL',
     role: 'Co-fundador',
+    country: 'Ecuador',
+    avatarColor: '#8B7355',
   },
   {
     id: '2',
@@ -25,6 +29,8 @@ export const mockAttendees: Attendee[] = [
     companions: 1,
     avatar: 'CM',
     role: 'Co-fundador',
+    country: 'Ecuador',
+    avatarColor: '#7A6B5D',
   },
   {
     id: '3',
@@ -32,6 +38,8 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 0,
     avatar: 'MR',
+    country: 'Ecuador',
+    avatarColor: '#6B5D4F',
   },
   {
     id: '4',
@@ -39,6 +47,8 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 1,
     avatar: 'JG',
+    country: 'Ecuador',
+    avatarColor: '#8B7355',
   },
   {
     id: '5',
@@ -46,6 +56,8 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 0,
     avatar: 'AV',
+    country: 'Ecuador',
+    avatarColor: '#7A6B5D',
   },
   {
     id: '6',
@@ -53,6 +65,8 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 2,
     avatar: 'FO',
+    country: 'Ecuador',
+    avatarColor: '#6B5D4F',
   },
   {
     id: '7',
@@ -60,6 +74,8 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 0,
     avatar: 'RF',
+    country: 'Ecuador',
+    avatarColor: '#8B7355',
   },
   {
     id: '8',
@@ -67,6 +83,8 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 1,
     avatar: 'PS',
+    country: 'Ecuador',
+    avatarColor: '#7A6B5D',
   },
   {
     id: '9',
@@ -74,5 +92,10 @@ export const mockAttendees: Attendee[] = [
     confirmed: true,
     companions: 0,
     avatar: 'GR',
+    country: 'Ecuador',
+    avatarColor: '#6B5D4F',
   },
 ];
+
+// Mantener por compatibilidad
+export const mockAttendees = ATTENDEES;
