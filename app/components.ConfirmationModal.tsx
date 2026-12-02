@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { saveRSVP } from './lib.supabase';
 import { COLORS } from './lib.constants';
 
 interface ConfirmationModalProps {
@@ -20,25 +19,27 @@ export function ConfirmationModal({
 }: ConfirmationModalProps) {
   const [formData, setFormData] = useState({ name: '' });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
 
     try {
-      await saveRSVP({
-        name: formData.name,
-        email: `${formData.name}@longospuercos.local`,
-        phone: 'No proporcionado',
-        companions,
-      });
-
-      onSuccess();
-      setFormData({ name: '' });
+      // Crear mensaje personalizado
+      const message = `Hola! Confirmo mi asistencia a la cena LONGOS PUERCOS 2026. Mi nombre es *${formData.name}* y voy con *${companions}* acompañante${companions !== 1 ? 's' : ''}.`;
+      
+      // Codificar el mensaje para URL
+      const encodedMessage = encodeURIComponent(message);
+      
+      // Abrir WhatsApp con el mensaje
+      window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+      
+      // Limpiar y cerrar modal después de un pequeño delay
+      setTimeout(() => {
+        setFormData({ name: '' });
+        onSuccess();
+      }, 500);
     } catch (err) {
-      setError('Error al guardar tu confirmación. Intenta de nuevo.');
       console.error(err);
     } finally {
       setLoading(false);
@@ -72,7 +73,7 @@ export function ConfirmationModal({
             Confirmar Asistencia
           </h2>
           <p className="text-sm mt-2" style={{ color: COLORS.cream, opacity: 0.8 }}>
-            Completa tus datos para confirmar tu asistencia
+            Ingresa tu nombre y confirma por WhatsApp
           </p>
         </div>
 
@@ -95,6 +96,7 @@ export function ConfirmationModal({
                 color: COLORS.cream,
               }}
               placeholder="Tu nombre"
+              autoFocus
             />
           </div>
 
@@ -112,13 +114,6 @@ export function ConfirmationModal({
             </p>
           </div>
 
-          {/* Error message */}
-          {error && (
-            <div className="p-3 rounded-sm text-sm text-center" style={{ backgroundColor: '#8B1E1E', color: '#FFE5E5' }}>
-              {error}
-            </div>
-          )}
-
           {/* Submit button */}
           <button
             type="submit"
@@ -130,7 +125,7 @@ export function ConfirmationModal({
               boxShadow: `0 8px 16px ${COLORS.gold}30`,
             }}
           >
-            {loading ? 'Guardando...' : 'Confirmar Asistencia'}
+            {loading ? 'Abriendo WhatsApp...' : 'Confirmar por WhatsApp'}
           </button>
 
           {/* Cancel button */}
