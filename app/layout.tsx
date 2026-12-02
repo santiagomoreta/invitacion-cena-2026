@@ -24,15 +24,16 @@ export async function generateMetadata(): Promise<Metadata> {
     baseUrl = `https://${process.env.VERCEL_URL}`;
   }
   
-  // Use direct URL to static image, NOT the Image Optimizer
-  const flyer = `${baseUrl}/flyer.png`;
+  // Use direct URL to static image with cache-busting
+  // Add timestamp to force Facebook to re-fetch
+  const timestamp = Math.floor(Date.now() / 1000);
+  const flyer = `${baseUrl}/flyer.png?v=${timestamp}`;
 
   return {
     title: "Longos Puercos 2026 | Cena Anual",
     description: "Una noche para brindar, reencontrarnos y crear nuevos recuerdos",
     keywords: ["cena", "2026", "invitación", "evento", "madrid"],
     viewport: "width=device-width, initial-scale=1, maximum-scale=1",
-    // Don't use metadataBase as it can interfere with static assets
     openGraph: {
       title: "Longos Puercos 2026",
       description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
@@ -42,9 +43,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Longos Puercos 2026",
       images: [
         {
-          url: flyer, // Direct URL to static image
-          width: 1080,
-          height: 1920,
+          url: flyer, // Direct URL to static image with cache-busting
+          width: 720,
+          height: 1080,
           alt: "Longos Puercos 2026 - Flyer del evento",
           type: "image/png",
         },
@@ -54,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "Longos Puercos 2026",
       description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
-      images: [flyer], // Direct URL to static image
+      images: [flyer], // Direct URL to static image with cache-busting
     },
   };
 }
