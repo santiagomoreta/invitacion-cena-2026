@@ -31,8 +31,11 @@ export function ConfirmationModal({
       // Codificar el mensaje para URL
       const encodedMessage = encodeURIComponent(message);
       
-      // Abrir WhatsApp con el mensaje
-      window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+      // Número de WhatsApp del organizador
+      const phoneNumber = '34672180238';
+      
+      // Abrir WhatsApp con el mensaje al número especificado
+      window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
       
       // Limpiar y cerrar modal después de un pequeño delay
       setTimeout(() => {
