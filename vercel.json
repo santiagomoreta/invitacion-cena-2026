@@ -1,6 +1,6 @@
 {
-  "buildCommand": "bash vercel-build.sh",
+  "buildCommand": "npm run build",
   "devCommand": "npm run dev",
-  "installCommand": "npm install",
+  "installCommand": "npm config set registry https://registry.npmjs.org/ && npm config delete _auth && npm config delete _authToken && npm install",
   "framework": "nextjs"
 }
