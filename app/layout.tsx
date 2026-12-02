@@ -16,10 +16,9 @@ const inter = Inter({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://longospuercos.com";
-
+  // Use longospuercos.es as primary domain for meta tags
+  // This is the most stable and production domain
+  const baseUrl = "https://longospuercos.es";
   const flyer = `${baseUrl}/flyer.png`;
 
   return {
@@ -27,17 +26,21 @@ export async function generateMetadata(): Promise<Metadata> {
     description: "Una noche para brindar, reencontrarnos y crear nuevos recuerdos",
     keywords: ["cena", "2026", "invitación", "evento", "madrid"],
     viewport: "width=device-width, initial-scale=1, maximum-scale=1",
+    metadataBase: new URL(baseUrl),
     openGraph: {
       title: "Longos Puercos 2026",
       description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
       type: "website",
       url: baseUrl,
+      locale: "es_ES",
+      siteName: "Longos Puercos 2026",
       images: [
         {
           url: flyer,
           width: 1080,
           height: 1920,
           alt: "Longos Puercos 2026 - Flyer del evento",
+          type: "image/png",
         },
       ],
     },

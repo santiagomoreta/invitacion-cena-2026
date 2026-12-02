@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /.next/
+Disallow: /api/
+
+Sitemap: https://longospuercos.es/sitemap.xml
+Sitemap: https://longospuercos.com/sitemap.xml
