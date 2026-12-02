@@ -211,7 +211,7 @@ export function InvitationCard() {
                       Número de acompañantes
                     </label>
                     <div className="flex gap-3 justify-center flex-wrap">
-                      {[0, 1, 2, 3, 4, 5].map((num) => (
+                      {[0, 1, 2].map((num) => (
                         <button
                           key={num}
                           onClick={() => setCompanions(num)}
