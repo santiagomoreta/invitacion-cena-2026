@@ -236,7 +236,7 @@ export function InvitationCard() {
                     onClick={handleConfirm}
                     onMouseEnter={() => setHoveredButton('whatsapp')}
                     onMouseLeave={() => setHoveredButton(null)}
-                    className="w-full py-4 px-8 rounded-sm font-semibold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 text-sm md:text-base mt-4"
+                    className="py-4 px-8 rounded-sm font-semibold uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-3 text-sm md:text-base mx-auto max-w-xs md:max-w-full md:w-full"
                     style={{
                       backgroundColor: hoveredButton === 'whatsapp' ? `${COLORS.gold}E6` : COLORS.gold,
                       color: COLORS.dark,
@@ -252,7 +252,7 @@ export function InvitationCard() {
                   {/* Botón Volver */}
                   <button
                     onClick={() => setShowCompanions(false)}
-                    className="w-full py-3 px-8 rounded-sm font-semibold uppercase tracking-widest text-xs md:text-sm transition-all duration-300"
+                    className="py-3 px-8 rounded-sm font-semibold uppercase tracking-widest text-xs md:text-sm transition-all duration-300 mx-auto max-w-xs md:max-w-full md:w-full"
                     style={{
                       backgroundColor: 'transparent',
                       color: COLORS.gold,
