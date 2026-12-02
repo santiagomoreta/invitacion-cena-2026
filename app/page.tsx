@@ -1,21 +1,11 @@
 'use client';
 
-import { Hero } from './components.Hero';
-import { Countdown } from './components.Countdown';
-import { EventInfo } from './components.EventInfo';
-import { AttendeesList } from './components.AttendeesList';
-import { RSVPForm } from './components.RSVPForm';
-import { Footer } from './components.Footer';
+import { InvitationCard } from './components.InvitationCard';
 
 export default function Home() {
   return (
-    <main className="w-full overflow-hidden">
-      <Hero />
-      <Countdown />
-      <EventInfo />
-      <AttendeesList />
-      <RSVPForm />
-      <Footer />
+    <main className="w-full min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: '#0F1115' }}>
+      <InvitationCard />
     </main>
   );
 }
