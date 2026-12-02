@@ -36,10 +36,53 @@ body {
   color: var(--foreground);
   font-family: 'Inter', var(--font-sans), sans-serif;
   overflow-x: hidden;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Playfair Display', var(--font-display), serif;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+p {
+  font-weight: 300;
+}
+
+button {
+  font-family: 'Inter', var(--font-sans), sans-serif;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+/* Smooth transitions */
+input,
+textarea,
+select,
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus styles */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 /* Smooth animations */
@@ -54,20 +97,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Focus styles for accessibility */
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+/* Selection style */
+::selection {
+  background-color: var(--gold);
+  color: var(--background);
 }
 
-/* Smooth transitions */
-input,
-textarea,
-select {
-  transition: border-color 0.3s ease;
-}
 
 
