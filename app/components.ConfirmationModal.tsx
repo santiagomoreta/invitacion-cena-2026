@@ -18,7 +18,7 @@ export function ConfirmationModal({
   onClose,
   onSuccess,
 }: ConfirmationModalProps) {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
+  const [formData, setFormData] = useState({ name: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -30,13 +30,13 @@ export function ConfirmationModal({
     try {
       await saveRSVP({
         name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
+        email: `${formData.name}@longospuercos.local`,
+        phone: 'No proporcionado',
         companions,
       });
 
       onSuccess();
-      setFormData({ name: '', email: '', phone: '' });
+      setFormData({ name: '' });
     } catch (err) {
       setError('Error al guardar tu confirmación. Intenta de nuevo.');
       console.error(err);
@@ -95,46 +95,6 @@ export function ConfirmationModal({
                 color: COLORS.cream,
               }}
               placeholder="Tu nombre"
-            />
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className="block text-sm font-semibold mb-2" style={{ color: COLORS.gold }}>
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-4 py-2 rounded-sm border-2 bg-opacity-10"
-              style={{
-                backgroundColor: `${COLORS.gold}10`,
-                borderColor: COLORS.gold,
-                color: COLORS.cream,
-              }}
-              placeholder="tu@email.com"
-            />
-          </div>
-
-          {/* Phone */}
-          <div>
-            <label className="block text-sm font-semibold mb-2" style={{ color: COLORS.gold }}>
-              Teléfono
-            </label>
-            <input
-              type="tel"
-              required
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full px-4 py-2 rounded-sm border-2 bg-opacity-10"
-              style={{
-                backgroundColor: `${COLORS.gold}10`,
-                borderColor: COLORS.gold,
-                color: COLORS.cream,
-              }}
-              placeholder="+34 XXX XXX XXX"
             />
           </div>
 

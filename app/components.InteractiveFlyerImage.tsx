@@ -67,19 +67,17 @@ export function InteractiveFlyerImage() {
         />
 
         {/* BOTÓN 1: CONFIRMAR ASISTENCIA */}
-        {/* Posicionado sobre el botón dorado "CONFIRMAR ASISTENCIA" */}
-        {/* Aproximadamente en el centro-bajo del flyer */}
+        {/* Posicionado sobre el botón dorado grande en la parte inferior */}
         <button
           onClick={handleConfirmClick}
           className="absolute cursor-pointer transition-opacity hover:opacity-50 group"
           style={{
-            /* Posición responsiva basada en porcentajes */
-            /* El botón está aproximadamente en: 70% desde arriba, 50% desde la izquierda */
-            top: '73%',
+            /* Botón grande en la parte inferior del flyer */
+            top: '91.5%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
             width: '50%',
-            height: '7%',
+            height: '8%',
             backgroundColor: 'transparent',
             border: 'none',
             zIndex: 20,
@@ -88,23 +86,23 @@ export function InteractiveFlyerImage() {
         >
           {/* Overlay visual para debug (opcional) */}
           {process.env.NODE_ENV === 'development' && (
-            <div className="w-full h-full border-2 border-blue-500 opacity-30" />
+            <div className="w-full h-full border-2 border-blue-500 opacity-50 rounded flex items-center justify-center text-xs text-blue-500 font-bold" style={{ marginTop: '6%' }}>
+              CONFIRMAR
+            </div>
           )}
         </button>
 
         {/* BOTÓN 2: ROMOS BAR / CÓMO LLEGAR */}
-        {/* Posicionado sobre la dirección "ROMOS BAR" */}
-        {/* Aproximadamente en la tercera parte inferior del flyer */}
+        {/* Posicionado sobre la sección de ubicación */}
         <button
           onClick={handleLocation}
           className="absolute cursor-pointer transition-opacity hover:opacity-50 group"
           style={{
-            /* Ubicación en el info box de dirección */
-            /* Aproximadamente 55% desde arriba, 80% desde la izquierda */
-            top: '56%',
-            right: '8%',
-            width: '20%',
-            height: '8%',
+            /* Ubicación en la sección de evento info */
+            top: '65%',
+            left: '72%',
+            width: '22%',
+            height: '5%',
             backgroundColor: 'transparent',
             border: 'none',
             zIndex: 20,
@@ -113,7 +111,7 @@ export function InteractiveFlyerImage() {
         >
           {/* Overlay visual para debug (opcional) */}
           {process.env.NODE_ENV === 'development' && (
-            <div className="w-full h-full border-2 border-green-500 opacity-30" />
+            <div className="w-full h-full border-2 border-green-500 opacity-40 rounded" />
           )}
         </button>
 
