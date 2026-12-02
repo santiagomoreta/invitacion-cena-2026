@@ -13,13 +13,16 @@ const nextConfig: NextConfig = {
   },
   // Image optimization
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/avif', 'image/webp', 'image/png'],
+    unoptimized: false,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: '**',
       },
     ],
+    // Allow static images in public folder to be served directly
+    disableStaticImages: false,
   },
   // Performance optimizations
   experimental: {
