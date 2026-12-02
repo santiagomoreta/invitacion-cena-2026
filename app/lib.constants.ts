@@ -7,7 +7,7 @@ export const EVENTS_DATA = {
   venue: 'Romos Bar',
   address: 'Calle del Gral. Ricardos, 205',
   addressLine2: 'Carabanchel, Madrid',
-  coordinates: { lat: 40.4059, lng: -3.7347 },
+  coordinates: { lat: 40.3817187, lng: -3.7441042 },
   date: '19 de diciembre',
   time: '20:00',
   startTime: '20:00',

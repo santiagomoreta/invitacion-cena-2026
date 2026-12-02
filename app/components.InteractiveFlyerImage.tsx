@@ -63,7 +63,7 @@ export function InteractiveFlyerImage() {
           alt="LONGOS PUERCOS Cena Anual 2026"
           fill
           priority
-          className="object-cover"
+          className="object-contain"
         />
 
         {/* BOTÓN 1: CONFIRMAR ASISTENCIA */}
@@ -81,13 +81,14 @@ export function InteractiveFlyerImage() {
             backgroundColor: 'transparent',
             border: 'none',
             zIndex: 20,
+            
           }}
           title="Haz clic para confirmar tu asistencia"
         >
           {/* Overlay visual para debug (opcional) */}
           {process.env.NODE_ENV === 'development' && (
-            <div className="w-full h-full border-2 border-blue-500 opacity-50 rounded flex items-center justify-center text-xs text-blue-500 font-bold" style={{ marginTop: '6%' }}>
-              CONFIRMAR
+            <div className="w-full h-full  opacity-50 rounded flex items-center justify-center text-xs text-blue-500 font-bold" style={{ marginTop: '6%' }}>
+              
             </div>
           )}
         </button>
@@ -99,11 +100,11 @@ export function InteractiveFlyerImage() {
           className="absolute cursor-pointer transition-opacity hover:opacity-50 group"
           style={{
             /* Ubicación en la sección de evento info */
-            top: '65%',
-            left: '72%',
+            top: '70%',
+            left: '68%',
             width: '22%',
             height: '5%',
-            backgroundColor: 'transparent',
+            backgroundColor: 'black',
             border: 'none',
             zIndex: 20,
           }}
@@ -111,7 +112,7 @@ export function InteractiveFlyerImage() {
         >
           {/* Overlay visual para debug (opcional) */}
           {process.env.NODE_ENV === 'development' && (
-            <div className="w-full h-full border-2 border-green-500 opacity-40 rounded" />
+            <div style={{ border: '1px solid white', fontSize: '10px', padding: '2px' }}>Como Llegar</div>
           )}
         </button>
 
