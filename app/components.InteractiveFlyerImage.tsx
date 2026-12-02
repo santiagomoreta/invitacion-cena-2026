@@ -97,23 +97,23 @@ export function InteractiveFlyerImage() {
         {/* Posicionado sobre la sección de ubicación */}
         <button
           onClick={handleLocation}
-          className="absolute cursor-pointer transition-opacity hover:opacity-50 group"
+          className="absolute cursor-pointer transition-opacity hover:opacity-70 group flex items-center justify-center font-semibold text-sm"
           style={{
             /* Ubicación en la sección de evento info */
             top: '70%',
             left: '68%',
             width: '22%',
             height: '5%',
-            backgroundColor: 'black',
-            border: 'none',
+            backgroundColor: 'transparent',
+            border: `2px solid ${COLORS.cream}`,
+            color: COLORS.cream,
             zIndex: 20,
+            fontFamily: 'inherit',
+            fontSize: '12px',
           }}
           title="Haz clic para ver ubicación en Google Maps"
         >
-          {/* Overlay visual para debug (opcional) */}
-          {process.env.NODE_ENV === 'development' && (
-            <div style={{ border: '1px solid white', fontSize: '10px', padding: '2px' }}>Como Llegar</div>
-          )}
+          Como Llegar
         </button>
 
         {/* Panel de selección de acompañantes */}
