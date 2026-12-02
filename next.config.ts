@@ -11,18 +11,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Image optimization
+  // Image optimization - disabled to prevent Image Optimizer URL rewriting in Open Graph
   images: {
-    formats: ['image/avif', 'image/webp', 'image/png'],
-    unoptimized: false,
+    unoptimized: true, // Disable Next.js Image Optimizer completely
+    formats: ['image/png', 'image/jpeg', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
         hostname: '**',
       },
     ],
-    // Allow static images in public folder to be served directly
-    disableStaticImages: false,
   },
   // Performance optimizations
   experimental: {
