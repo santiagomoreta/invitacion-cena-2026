@@ -22,8 +22,23 @@ export const metadata: Metadata = {
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
   openGraph: {
     title: "Longos Puercos 2026",
-    description: "Cena Anual - Una noche especial",
+    description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
     type: "website",
+    url: "https://longospuercos.com",
+    images: [
+      {
+        url: "https://longospuercos.com/flyer.png",
+        width: 1080,
+        height: 1920,
+        alt: "Longos Puercos 2026 - Flyer del evento",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Longos Puercos 2026",
+    description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
+    images: ["https://longospuercos.com/flyer.png"],
   },
 };
 
