@@ -1,11 +1,12 @@
 'use client';
 
-import { InvitationCard } from './components.InvitationCard';
+import { InteractiveFlyerImage } from './components.InteractiveFlyerImage';
+import { COLORS } from './lib.constants';
 
 export default function Home() {
   return (
-    <main className="w-full min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: '#0F1115' }}>
-      <InvitationCard />
+    <main className="w-full min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: COLORS.dark }}>
+      <InteractiveFlyerImage />
     </main>
   );
 }
