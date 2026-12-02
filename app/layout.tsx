@@ -16,18 +16,18 @@ const inter = Inter({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Determine the base URL based on where it's being accessed from
-  let baseUrl = "https://longospuercos.es";
+  // Determine the base URL based on the request origin
+  let baseUrl = "https://longospuercos.com";
   
-  // If in production on Vercel, use the Vercel domain while testing
-  if (process.env.VERCEL_URL) {
+  // If in production on a custom domain, use that domain
+  // Otherwise use .com as default
+  if (process.env.VERCEL_URL && !process.env.VERCEL_URL.includes("vercel.app")) {
     baseUrl = `https://${process.env.VERCEL_URL}`;
   }
   
-  // Use direct URL to static image with cache-busting
-  // Add timestamp to force Facebook to re-fetch
-  const timestamp = Math.floor(Date.now() / 1000);
-  const flyer = `${baseUrl}/flyer.png?v=${timestamp}`;
+  // Always use the primary domain for image URLs to avoid Vercel preview URLs
+  const imageBaseUrl = "https://longospuercos.com";
+  const flyer = `${imageBaseUrl}/flyer.png`;
 
   return {
     title: "Longos Puercos 2026 | Cena Anual",
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Longos Puercos 2026",
       images: [
         {
-          url: flyer, // Direct URL to static image with cache-busting
+          url: flyer,
           width: 720,
           height: 1080,
           alt: "Longos Puercos 2026 - Flyer del evento",
@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "Longos Puercos 2026",
       description: "Cena Anual - Una noche especial en Madrid • 19 de diciembre • 20:00",
-      images: [flyer], // Direct URL to static image with cache-busting
+      images: [flyer],
     },
   };
 }
