@@ -16,9 +16,14 @@ const inter = Inter({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Use longospuercos.es as primary domain for meta tags
-  // This is the most stable and production domain
-  const baseUrl = "https://longospuercos.es";
+  // Determine the base URL based on where it's being accessed from
+  let baseUrl = "https://longospuercos.es";
+  
+  // If in production on Vercel, use the Vercel domain while testing
+  if (process.env.VERCEL_URL) {
+    baseUrl = `https://${process.env.VERCEL_URL}`;
+  }
+  
   const flyer = `${baseUrl}/flyer.png`;
 
   return {
